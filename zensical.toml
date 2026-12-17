@@ -1,0 +1,53 @@
+# Site settings for manuals.powerspout.com, built with Zensical (https://zensical.org).
+# Colours follow the PowerClamp 3 support site: see docs/css/extra.css.
+
+[project]
+site_name = "PowerSpout manuals"
+site_url = "https://manuals.powerspout.com/"
+site_description = "Install manuals, guides, case studies and videos for PowerSpout micro-hydro turbines."
+copyright = "PowerSpout · <a href=\"https://www.powerspout.com\">powerspout.com</a>"
+repo_url = "https://github.com/PowerSpoutShop/powerspout-manuals"
+repo_name = "powerspout-manuals"
+edit_uri = "edit/main/docs/"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Turbines" = "turbines.md" },
+  { "Planning" = "planning.md" },
+  { "Electrical" = "electrical.md" },
+  { "Case studies" = "case-studies.md" },
+  { "React Pump" = "react-pump.md" },
+  { "Videos" = "videos.md" },
+  { "Articles" = "articles.md" },
+  { "Company" = "reference.md" },
+]
+
+extra_css = ["css/extra.css"]
+
+[project.theme]
+language = "en"
+font = false  # system fonts, as on the PowerClamp site: nothing loaded from Google
+features = [
+  "content.action.edit",
+  "navigation.instant",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.palette]
+scheme = "default"
+primary = "custom"
+accent = "custom"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.superfences = {}

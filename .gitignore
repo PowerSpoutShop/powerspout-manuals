@@ -1,0 +1,16 @@
+# ---- PRIVATE: never committed. The repo is public. ----
+# Working notes: the plan, next steps, planning record
+notes/
+# Word originals, Drive downloads awaiting conversion, the planning conversation
+source/
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# ---- Build output and tools ----
+site/
+.cache/
+.venv/
+__pycache__/
+
+# Office lock files
+~$*

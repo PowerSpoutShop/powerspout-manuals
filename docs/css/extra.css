@@ -1,0 +1,54 @@
+/* PowerSpout manuals: the PowerClamp 3 support site's colours, kept light.
+   Source: C:\Repo\PowerClamp-3-Firmware\assets\style.css */
+:root {
+  --ps-brand: #244126;       /* header green */
+  --ps-brand-dark: #1B3627;
+  --ps-accent: #1F6FD1;      /* links and buttons */
+  --ps-accent-dark: #195BAD;
+  --ps-ink: #17202A;
+  --ps-muted: #5F6C79;
+  --ps-surface: #EBEEF2;
+  --ps-border: #D3D9E0;
+
+  --md-primary-fg-color: var(--ps-brand);
+  --md-primary-fg-color--light: #3A5C3C;
+  --md-primary-fg-color--dark: var(--ps-brand-dark);
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: var(--ps-accent-dark);
+  --md-typeset-a-color: var(--ps-accent);
+  --md-default-fg-color: var(--ps-ink);
+  --md-default-fg-color--light: var(--ps-muted);
+}
+
+/* Header: one flat green bar, white text, darker rule below, as on the PowerClamp site */
+.md-header, .md-tabs { background-color: var(--ps-brand); color: #fff; box-shadow: none; }
+.md-tabs { border-bottom: 3px solid var(--ps-brand-dark); }
+.md-header__button, .md-header__title, .md-header .md-source { color: #fff; }
+.md-header__topic:first-child { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .75rem; }
+.md-tabs__link { color: #DDE7DE; opacity: 1; font-size: .7rem; }
+.md-tabs__link:hover { color: #fff; }
+.md-tabs__item--active .md-tabs__link { color: #fff; font-weight: 600; }
+.md-header .md-search__form { background-color: #fff; border-radius: 4px; }
+
+/* Links: PowerClamp blue */
+.md-typeset a { color: var(--ps-accent); }
+.md-typeset a:hover { color: var(--ps-accent-dark); }
+
+/* Headings: small grey capitals for sections, as on the PowerClamp site */
+.md-typeset h1 { color: var(--ps-ink); font-weight: 700; font-size: 1.6rem; margin-bottom: .6em; }
+.md-typeset h2 {
+  font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--ps-muted); border-bottom: 1px solid var(--ps-border); padding-bottom: .3em; margin: 2em 0 .8em;
+}
+
+/* Document lists: one link per line, size and date in grey */
+.md-typeset ul li { margin-bottom: .25em; }
+.md-typeset li small { color: var(--ps-muted); margin-left: .3em; }
+.md-typeset .yt { color: #D0312D; }
+
+/* Home page cards: thin border, blue title, as on the PowerClamp site */
+.md-typeset .grid.cards > ul > li {
+  border: 1px solid var(--ps-border); border-radius: 4px; box-shadow: none;
+}
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--ps-accent); box-shadow: none; }
+.md-typeset .grid.cards strong a { color: var(--ps-accent); }
