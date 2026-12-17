@@ -117,8 +117,24 @@ def key_of(r: dict) -> str:
     return r["drive_id"] or r["url"]
 
 
+def load_changes() -> dict[str, dict]:
+    """inventory/changes.csv: Drive files fetched from elsewhere, or superseded."""
+    path = ROOT / "inventory" / "changes.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8", newline="") as f:
+        return {r["drive_id"]: r for r in csv.DictReader(f)}
+
+
+CHANGES = load_changes()
+
+
 def render(r: dict, files: dict, title: str | None = None) -> str | None:
     """One list line for a link, or None if the link is broken."""
+    change = CHANGES.get(r["drive_id"]) if r["drive_id"] else None
+    if change and change["action"] == "superseded":
+        # replaced by a page on the store: link there instead
+        return f"- :material-open-in-new: [{change['title']}]({change['value']})"
     text = title or clean_title(r["title"])
     if r["kind"] == "video":
         return f"- :fontawesome-brands-youtube:{{ .yt }} [{text}]({r['url']})"
@@ -208,6 +224,25 @@ def main() -> None:
         # newline="\n": the same bytes on Windows and on the Linux CI check
         (DOCS / page).write_text("\n".join(out), encoding="utf-8", newline="\n")
         print(f"docs/{page}")
+
+    write_pdf_sitemap()
+
+
+SITE_URL = "https://manuals.powerspout.com/"
+
+
+def write_pdf_sitemap() -> None:
+    """docs/sitemap-pdfs.xml: every PDF, so search engines index them directly.
+
+    Zensical's own sitemap.xml lists only the web pages. robots.txt names both.
+    """
+    urls = [f"  <url><loc>{SITE_URL}pdf/{p.name}</loc></url>"
+            for p in sorted((DOCS / "pdf").glob("*.pdf"))]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+           *urls, "</urlset>", ""]
+    (DOCS / "sitemap-pdfs.xml").write_text("\n".join(xml), encoding="utf-8", newline="\n")
+    print(f"docs/sitemap-pdfs.xml ({len(urls)} PDFs)")
 
 
 if __name__ == "__main__":

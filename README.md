@@ -8,7 +8,7 @@ The source of **[manuals.powerspout.com](https://manuals.powerspout.com)**: inst
 |---|---|
 | `docs/` | The site's pages, in Markdown. The section pages are generated (see below), and the home page is written by hand. |
 | `docs/pdf/` | The PDFs of the manuals, as published. |
-| `inventory/` | `document-index.csv`: every link on the old document index page. `pdf-files.csv`: each Drive file and the name it's saved under. |
+| `inventory/` | `document-index.csv`: every link on the old document index page. `pdf-files.csv`: each Drive file and the name it's saved under. `changes.csv`: Drive files fetched from another copy, or replaced by a page on powerspout.com. |
 | `tools/` | `fetch_pdfs.py` downloads the PDFs. `build_pages.py` writes the section pages from the inventory. `check_links.py` checks that no link is broken. |
 | `zensical.toml` | Site settings, built with [Zensical](https://zensical.org). |
 

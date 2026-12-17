@@ -24,3 +24,4 @@
 ## DIY applications of Smart Drives
 
 - :material-file-pdf-box: [PMA Applications of Smart Drives](pdf/pma-applications-of-smart-drives.pdf) <small>6.1 MB</small>
+- :material-file-pdf-box: [BLDC Motor Applications of Smart Drives](pdf/bldc-motor-applications-of-smart-drives.pdf) <small>May 2016 · 399 kB</small>

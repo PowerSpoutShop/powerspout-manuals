@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manuals.powerspout.com/sitemap.xml
+Sitemap: https://manuals.powerspout.com/sitemap-pdfs.xml
