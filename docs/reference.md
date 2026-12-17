@@ -5,7 +5,7 @@
 ## Reference documents
 
 - :material-file-pdf-box: [Warranty & Terms](pdf/warranty-and-terms.pdf) <small>Sep 2017 · 801 kB</small>
-- :material-file-pdf-box: [Freight Guide](pdf/freight-guide.pdf) <small>Sep 2017 · 778 kB</small>
+- :material-open-in-new: [International freight (powerspout.com)](https://www.powerspout.com/pages/freight-tips)
 - :material-file-pdf-box: [Technical Specifications](pdf/technical-specifications.pdf) <small>Aug 2017 · 1.5 MB</small>
 - :material-file-pdf-box: [PLT and TRG Thread Sizes](pdf/plt-and-trg-thread-sizes.pdf) <small>538 kB</small>
 - :material-file-pdf-box: [Interested in Becoming a PowerSpout Dealer?](pdf/interested-in-becoming-a-powerspout-dealer.pdf) <small>59 kB</small>

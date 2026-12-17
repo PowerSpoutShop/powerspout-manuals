@@ -32,7 +32,7 @@ drive_id,title,file,drive_name,type,bytes,result
 1NTMX3xF_Bv4bUS3XbIpZCL-0XZZsiQ1C,Bearing Care Guide,docs/pdf/bearing-care-guide.pdf,PS all Bearing Care Guide August 2024.pdf,pdf,2866350,already downloaded
 0BzVDBix3S_qbTXZBNG1hMVhDT00,LH Service Manual,docs/pdf/lh-service-manual.pdf,PS LH Service Manual Nov 15.pdf,pdf,3154527,already downloaded
 0BzVDBix3S_qbRnpDN2RFTVFnamM,Warranty & Terms,docs/pdf/warranty-and-terms.pdf,PS all Warranty and terms Sept 17.pdf,pdf,800773,already downloaded
-0BzVDBix3S_qbbWZiWHdYY0Y0OFU,Freight Guide,docs/pdf/freight-guide.pdf,PS all Freight Guide Sept 17.pdf,pdf,778175,already downloaded
+0BzVDBix3S_qbbWZiWHdYY0Y0OFU,Freight Guide,,,,,superseded: see inventory/changes.csv
 0BzVDBix3S_qbWS00MXlOa25kT00,Technical Specifications,docs/pdf/technical-specifications.pdf,PS all Technical Specifications August 17.pdf,pdf,1518206,already downloaded
 0BzVDBix3S_qbZWZNYVM3QVkzclE,PLT and TRG Thread Sizes,docs/pdf/plt-and-trg-thread-sizes.pdf,PS all PLT and TRG thread sizes.pdf,pdf,538335,already downloaded
 18S1G9DOBfyPW7FXD2hO9ocH6-GAGLbnPDLmDxZpucvQ,Interested in Becoming a PowerSpout Dealer?,docs/pdf/interested-in-becoming-a-powerspout-dealer.pdf,Dealer enquiry reply.pdf,pdf,59242,already downloaded
@@ -72,7 +72,7 @@ drive_id,title,file,drive_name,type,bytes,result
 0BzVDBix3S_qbU0JtV09ROW5lWW8,Clean Water - NZ Government Policy Document,docs/pdf/clean-water-nz-government-policy-document.pdf,NZ Govt 2017 Clean Water document.pdf,pdf,3854514,already downloaded
 0BzVDBix3S_qbc1RIVXNTRlY5TEk,Link to all newsletters 2011 - present,,,,,"skipped: a folder, not a file"
 0BzVDBix3S_qbNnZvbDByQUhIcjA,PMA Applications of Smart Drives,docs/pdf/pma-applications-of-smart-drives.pdf,EcoInnovation Smart Drive Applications for DIY projects.pdf,pdf,6135959,already downloaded
-0BzVDBix3S_qbNU1YWmZwTUFsQ2s,BLDC Motor Applications of Smart Drives,,,,,"failed: HTTP 404, HTTP 400, HTTP 400, HTTP 400"
+0BzVDBix3S_qbNU1YWmZwTUFsQ2s,BLDC Motor Applications of Smart Drives,docs/pdf/bldc-motor-applications-of-smart-drives.pdf,EcoInnovation Smart Drive BLDC Applications for DIY projects May 16 .pdf,pdf,398986,downloaded
 0BzVDBix3S_qbc2s3NHBvM2FDRkk,TRG Automatic Valves - Real World Example - June 17,docs/pdf/trg-automatic-valves-real-world-example.pdf,PS TRG Automatic real world example June 17.pdf,pdf,3345911,already downloaded
 0BzVDBix3S_qbZ3ZLZ1VBRmpqMWc,TRG Automatic Valves - Intern Project - Sept 15,docs/pdf/trg-automatic-valves-intern-project.pdf,PS TRG Automatic Valve Sept 15.pdf,pdf,2106183,already downloaded
 0BzVDBix3S_qbVlV6SEdJVGhZVXc,PLT Case Study 1 - New Zealand - 2 PLT Turbines Off-Grid - 46m Head 10L/s Flow - April 14,docs/pdf/plt-case-study-1.pdf,PS PLT Case Study 1 (revised) April 14.pdf,pdf,4403910,already downloaded

@@ -76,8 +76,18 @@ def slugify(title: str) -> str:
     return s
 
 
+def load_changes() -> dict[str, dict]:
+    """inventory/changes.csv: Drive files to fetch from elsewhere, or to drop."""
+    path = ROOT / "inventory" / "changes.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8", newline="") as f:
+        return {r["drive_id"]: r for r in csv.DictReader(f)}
+
+
 def load_items(inventory: Path) -> list[dict]:
     """One item per unique Drive id, in the order first seen."""
+    changes = load_changes()
     items: dict[str, dict] = {}
     with inventory.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
@@ -105,6 +115,9 @@ def load_items(inventory: Path) -> list[dict]:
             if rk:
                 item["resourcekey"] = rk[0]
         item["is_folder"] = any("folderview" in u or "/folders/" in u for u in item["urls"])
+        change = changes.get(item["drive_id"], {})
+        item["fetch_id"] = change["value"] if change.get("action") == "replace" else item["drive_id"]
+        item["superseded"] = change.get("action") == "superseded"
     return out
 
 
@@ -150,7 +163,7 @@ def sniff(data: bytes) -> str:
 
 
 def candidate_urls(item: dict) -> list[str]:
-    did = item["drive_id"]
+    did = item["fetch_id"]
     if item["kind"] == "google-doc/slides":
         return [f"https://docs.google.com/presentation/d/{did}/export/pdf"]
     rk = f"&resourcekey={item['resourcekey']}" if item["resourcekey"] else ""
@@ -184,6 +197,12 @@ def process(item: dict, force: bool) -> dict:
     }
     if item["is_folder"]:
         row["result"] = "skipped: a folder, not a file"
+        return row
+    if item["superseded"]:
+        old = PDF_DIR / f"{item['name']}.pdf"
+        if old.exists():
+            old.unlink()
+        row["result"] = "superseded: see inventory/changes.csv"
         return row
     found = None if force else existing(item)
     if found:
