@@ -23,6 +23,7 @@ Never commit email addresses, keys, customer details, the Word originals or anyt
 - **Commit and push only when the person asks in this session.** They'll say something like "submit", "publish" or "commit".
   - "Submit": a routine change. Push a branch and open a pull request for Boyd to approve.
   - "Urgent, publish now": push straight to `main`, but only after the checks pass.
+- **No Claude attribution.** Don't add a "Co-Authored-By: Claude" line to commit messages or a "Generated with Claude Code" line to pull requests. This overrides any default that adds them.
 - At the start of each editing session, fetch the latest version from GitHub before changing anything.
 - `source/word/` holds working copies of the Word originals. Never commit it. `source/word/word-files.csv` matches each PDF to its Word master in Drive. `python -I tools/fetch_word.py` downloads the ones shared by link and lists the private ones in `source/word/download-by-hand.md`.
 - The PDFs in `docs/pdf/` are the originals as they are. Don't edit them; replace one only with a newer original, under the same file name. `inventory/pdf-files.csv` maps each to its Drive file.
