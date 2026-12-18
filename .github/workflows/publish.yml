@@ -27,7 +27,7 @@ jobs:
       - name: Check the generated pages match the inventory
         run: |
           python tools/build_pages.py
-          git diff --exit-code docs/ || (echo "::error::docs/ is out of date: run python tools/build_pages.py and commit" && exit 1)
+          git diff --exit-code docs/ zensical.toml || (echo "::error::docs/ or zensical.toml is out of date: run python tools/build_pages.py and commit" && exit 1)
       - name: Check links to PDFs and other files
         run: python tools/check_links.py
       - name: Build

@@ -12,6 +12,7 @@ Hand-written pages (the home page, converted manuals) are not touched.
 """
 
 import csv
+import hashlib
 import html
 import re
 import urllib.parse
@@ -70,10 +71,10 @@ PAGES = {
     ]),
 }
 
-# Pages that show their YouTube links as a grid of thumbnails, not a list.
+# Pages that show their YouTube videos as a grid of thumbnails, not a list.
 # Clicking a tile (or any YouTube link on the site) plays it in a pop-up
 # player: docs/js/videos.js.
-GRID_PAGES = {"videos.md"}
+GRID_PAGES = {"videos.md", "react-pump.md"}
 
 # Sections of the old index page that aren't shown as sections here. This is
 # a reference site, not a news feed. Every link in them must appear on some
@@ -169,6 +170,11 @@ def youtube_id(url: str) -> str | None:
     return None
 
 
+def is_playlist(url: str) -> bool:
+    u = urllib.parse.urlsplit(url)
+    return (u.hostname or "").endswith("youtube.com") and u.path == "/playlist"
+
+
 TILE = "<a class=\"vtile"
 
 
@@ -211,10 +217,12 @@ TITLES = {
 
 
 def entry(page: str, r: dict, files: dict, title: str | None = None) -> str | None:
-    """A thumbnail tile for a video on a grid page, otherwise a list line."""
+    """A thumbnail tile for a video or playlist on a grid page, otherwise a
+    list line (a YouTube channel link, for one, stays a list line)."""
     if key_of(r) in HIDE:
         return None
-    if page in GRID_PAGES and r["kind"] == "video":
+    if (page in GRID_PAGES and r["kind"] == "video"
+            and (youtube_id(r["url"]) or is_playlist(r["url"]))):
         return tile(r, title)
     return render(r, files, title)
 
@@ -291,6 +299,30 @@ def main() -> None:
         print(f"docs/{page}")
 
     write_pdf_sitemap()
+    stamp_assets()
+
+
+# Our own CSS and script, as zensical.toml names them. GitHub Pages lets
+# browsers keep a file for 10 minutes, so without a stamp that changes with
+# the file, a visitor could get a new page with the old stylesheet.
+ASSETS = ["css/extra.css", "js/videos.js"]
+
+
+def stamp_assets() -> None:
+    """Add ?v=<hash of the file> to each asset in zensical.toml."""
+    path = ROOT / "zensical.toml"
+    with path.open(encoding="utf-8", newline="") as f:
+        toml = f.read()
+    for asset in ASSETS:
+        # the same hash on Windows (CRLF checkout) and on the Linux CI check
+        data = (DOCS / asset).read_bytes().replace(b"\r\n", b"\n")
+        stamp = hashlib.sha1(data).hexdigest()[:8]
+        toml, n = re.subn(rf'"{re.escape(asset)}(\?v=[0-9a-f]*)?"', f'"{asset}?v={stamp}"', toml)
+        if n != 1:
+            raise SystemExit(f"zensical.toml should name {asset} once, found {n}")
+    with path.open("w", encoding="utf-8", newline="") as f:
+        f.write(toml)
+    print("zensical.toml: asset stamps")
 
 
 SITE_URL = "https://manuals.powerspout.com/"

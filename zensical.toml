@@ -22,8 +22,8 @@ nav = [
   { "Company" = "reference.md" },
 ]
 
-extra_css = ["css/extra.css"]
-extra_javascript = ["js/videos.js"]  # pop-up YouTube player
+extra_css = ["css/extra.css?v=ce8570ca"]
+extra_javascript = ["js/videos.js?v=37f7702d"]  # pop-up YouTube player
 
 [project.theme]
 language = "en"
