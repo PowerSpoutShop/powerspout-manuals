@@ -57,6 +57,81 @@
 .md-typeset li small { color: var(--ps-muted); margin-left: .3em; }
 .md-typeset .yt { color: #D0312D; }
 
+/* Videos page: a grid of thumbnails. On mouse-over a tile grows, the picture
+   dims, a play button appears and the full title shows. Built by
+   tools/build_pages.py; clicking opens the pop-up player (docs/js/videos.js). */
+.md-typeset .vgrid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: .9rem; margin: 1em 0 1.6em;
+}
+.md-typeset a.vtile {
+  position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 6px; background: #141414; color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.md-typeset a.vtile img {
+  display: block; width: 100%; height: 100%; object-fit: cover;  /* trims YouTube's black bars */
+  transition: filter .25s ease, transform .4s ease;
+}
+.md-typeset .vtile__title {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.8rem .55rem .45rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .88));
+  font-size: .62rem; font-weight: 600; line-height: 1.3;
+}
+/* two lines, or three on mouse-over; the full title is in the tooltip */
+.md-typeset .vtile__title > span {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+/* play button: a white circle with a dark triangle, hidden until mouse-over */
+.md-typeset a.vtile::after {
+  content: ""; position: absolute; top: 38%; left: 50%; width: 2.2rem; height: 2.2rem;
+  margin: -1.1rem 0 0 -1.1rem; border-radius: 50%;
+  background: rgba(255, 255, 255, .92) no-repeat 56% 50% / 42%
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4l15 8-15 8z' fill='%23141414'/%3E%3C/svg%3E");
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+  opacity: 0; transform: scale(.7); transition: opacity .2s ease, transform .25s ease;
+}
+.md-typeset a.vtile:hover, .md-typeset a.vtile:focus-visible {
+  transform: scale(1.08); z-index: 2; color: #fff;
+  box-shadow: 0 .8rem 1.6rem rgba(0, 0, 0, .35);
+}
+.md-typeset a.vtile:hover img, .md-typeset a.vtile:focus-visible img { filter: brightness(.6); transform: scale(1.04); }
+.md-typeset a.vtile:hover::after, .md-typeset a.vtile:focus-visible::after { opacity: 1; transform: scale(1); }
+.md-typeset a.vtile:hover .vtile__title, .md-typeset a.vtile:focus-visible .vtile__title { padding-top: .8rem; }
+.md-typeset a.vtile:hover .vtile__title > span, .md-typeset a.vtile:focus-visible .vtile__title > span { -webkit-line-clamp: 3; line-clamp: 3; }
+/* a playlist has no single thumbnail */
+.md-typeset a.vtile--list { background: linear-gradient(135deg, var(--ps-brand), #141414); }
+.md-typeset .vtile__badge {
+  position: absolute; top: .5rem; left: .5rem; padding: .1rem .4rem; border-radius: 3px;
+  background: #D0312D; font-size: .55rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset a.vtile, .md-typeset a.vtile img, .md-typeset a.vtile::after { transition: none; }
+  .md-typeset a.vtile:hover, .md-typeset a.vtile:focus-visible,
+  .md-typeset a.vtile:hover img, .md-typeset a.vtile:focus-visible img { transform: none; }
+}
+
+/* Pop-up video player */
+dialog.vplayer {
+  width: min(92vw, 60rem, calc((88vh - 2.5rem) * 16 / 9)); max-width: none; padding: 0; border: 0; border-radius: 8px;
+  overflow: hidden; background: #000; color: #fff; box-shadow: 0 1rem 3rem rgba(0, 0, 0, .5);
+}
+dialog.vplayer::backdrop { background: rgba(0, 0, 0, .8); }
+.vplayer__frame { aspect-ratio: 16 / 9; width: 100%; }
+.vplayer__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.vplayer__bar {
+  display: flex; align-items: center; gap: 1rem; padding: .55rem .9rem;
+  background: #141414; font-size: .7rem;
+}
+.vplayer__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vplayer__yt { color: #9EC5F5; white-space: nowrap; }
+.vplayer__yt:hover { color: #fff; }
+.vplayer__close {
+  border: 0; background: none; color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 0 .2rem;
+}
+
 /* Home page cards: thin border, blue title, as on the PowerClamp site */
 .md-typeset .grid.cards > ul > li {
   border: 1px solid var(--ps-border); border-radius: 4px; box-shadow: none;

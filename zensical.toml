@@ -23,6 +23,7 @@ nav = [
 ]
 
 extra_css = ["css/extra.css"]
+extra_javascript = ["js/videos.js"]  # pop-up YouTube player
 
 [project.theme]
 language = "en"
