@@ -28,7 +28,18 @@
 .md-tabs__link { color: #DDE7DE; opacity: 1; font-size: .7rem; }
 .md-tabs__link:hover { color: #fff; }
 .md-tabs__item--active .md-tabs__link { color: #fff; font-weight: 600; }
-.md-header .md-search__form { background-color: #fff; border-radius: 4px; }
+/* Search box: white on the green bar so it stands out (the theme's default is a faint dark tint) */
+@media screen and (min-width: 45em) {
+  .md-header .md-search__button {
+    background-color: #fff; color: var(--ps-muted);
+    border: 1px solid var(--ps-brand-dark); border-radius: 4px;
+    width: 12rem;
+  }
+  .md-header .md-search__button:hover,
+  .md-header .md-search__button:focus { background-color: #fff; color: var(--ps-ink); border-color: var(--ps-accent); }
+  .md-header .md-search__button:before { background-color: var(--ps-muted); }
+  .md-header .md-search__button:after { background: var(--ps-surface); color: var(--ps-muted); }
+}
 
 /* Links: PowerClamp blue */
 .md-typeset a { color: var(--ps-accent); }
