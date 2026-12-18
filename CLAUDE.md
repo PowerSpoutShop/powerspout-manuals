@@ -24,7 +24,7 @@ Never commit email addresses, keys, customer details, the Word originals or anyt
   - "Submit": a routine change. Push a branch and open a pull request for Boyd to approve.
   - "Urgent, publish now": push straight to `main`, but only after the checks pass.
 - At the start of each editing session, fetch the latest version from GitHub before changing anything.
-- `source/word/` holds working copies of the Word originals. Never commit it.
+- `source/word/` holds working copies of the Word originals. Never commit it. `source/word/word-files.csv` matches each PDF to its Word master in Drive. `python -I tools/fetch_word.py` downloads the ones shared by link and lists the private ones in `source/word/download-by-hand.md`.
 - The PDFs in `docs/pdf/` are the originals as they are. Don't edit them; replace one only with a newer original, under the same file name. `inventory/pdf-files.csv` maps each to its Drive file.
 - Before publishing, run `python tools/build_pages.py`, `python tools/check_links.py` and `zensical build --strict`. The publish workflow runs the same checks. `--strict` doesn't catch broken links in Zensical 0.1.7, which is why `check_links.py` exists.
 - Colours and style follow the PowerClamp 3 support site (`C:\Repo\PowerClamp-3-Firmware\assets\style.css`): green header `#244126`, blue links `#1F6FD1`, a light, plain feel. They're set in `docs/css/extra.css`.
